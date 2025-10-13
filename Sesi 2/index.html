@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitung Diskon Belanja</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h2 {
+      color: #007BFF;
+    }
+
+    label, input, button {
+      font-size: 16px;
+      margin: 10px 0;
+      display: block;
+    }
+
+    input {
+      padding: 8px;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #hasil {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e9ecef;
+      border-left: 4px solid #007BFF;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Hitung Harga Akhir Setelah Diskon</h2>
+
+  <label for="totalBelanja">Total Belanja (Rp):</label>
+  <input type="number" id="totalBelanja" placeholder="Masukkan total belanja">
+
+  <button onclick="tampilkanHargaAkhir()">Hitung</button>
+
+  <div id="hasil"></div>
+
+  <script>
+    function hitungHargaAkhir(totalBelanja) {
+      let hargaAkhir;
+
+      if (totalBelanja > 1000000) {
+        // diskon 15%
+        hargaAkhir = totalBelanja - (totalBelanja * 0.15);
+      } else if (totalBelanja > 500000) {
+        // diskon 10%
+        hargaAkhir = totalBelanja - (totalBelanja * 0.10);
+      } else {
+        // tidak ada diskon
+        hargaAkhir = totalBelanja;
+      }
+
+      return hargaAkhir;
+    }
+
+    function tampilkanHargaAkhir() {
+      const input = document.getElementById('totalBelanja').value;
+      const totalBelanja = parseFloat(input);
+
+      if (isNaN(totalBelanja) || totalBelanja < 0) {
+        document.getElementById('hasil').innerText = "Masukkan jumlah belanja yang valid.";
+        return;
+      }
+
+      const hargaAkhir = hitungHargaAkhir(totalBelanja);
+      const diskon = totalBelanja - hargaAkhir;
+
+      document.getElementById('hasil').innerHTML = `
+        Total Belanja: <strong>Rp ${totalBelanja.toLocaleString('id-ID')}</strong><br>
+        Diskon: <strong>Rp ${diskon.toLocaleString('id-ID')}</strong><br>
+        Harga Akhir: <strong>Rp ${hargaAkhir.toLocaleString('id-ID')}</strong>
+      `;
+    }
+  </script>
+
+</body>
+</html>
